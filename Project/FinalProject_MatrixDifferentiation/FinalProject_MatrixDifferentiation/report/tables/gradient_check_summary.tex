@@ -1,0 +1,10 @@
+\begin{tabular}{lrlllll}
+\toprule
+                         task &  trials & max\_abs\_err & median\_abs\_err & max\_rel\_err & median\_rel\_err &                       notes \\
+\midrule
+      Task 1: grad ||Ax-b||\textasciicircum 2 &      25 &   1.661e-08 &      3.432e-09 &   3.732e-10 &      1.603e-10 &                             \\
+          Task 2: grad det(X) &      25 &   1.256e-07 &      2.909e-08 &   2.146e-10 &      1.043e-10 &            median cond=7.74 \\
+      Task 3: D\textasciicircum 2 det(X)[U,V] &      25 &   5.611e-05 &      1.325e-05 &   1.857e-06 &      3.375e-08 &  median cond=7.69, eps=1e-4 \\
+ Task 4: d(X\textasciicircum -1) Frechet test &      25 &   5.643e-06 &      2.016e-10 &   5.891e-08 &      1.092e-10 &  median cond=8.47, eps=1e-5 \\
+\bottomrule
+\end{tabular}

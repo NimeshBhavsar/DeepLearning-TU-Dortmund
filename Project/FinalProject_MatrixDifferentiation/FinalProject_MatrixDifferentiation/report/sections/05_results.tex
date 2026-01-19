@@ -1,0 +1,19 @@
+\section{Results}
+
+\subsection{Summary of numerical checks}
+Table~\ref{tab:summary} reports error statistics over multiple random trials.
+Finite-difference checks use central differences with step sizes chosen to balance truncation error and numerical
+cancellation. Autograd comparisons are computed in float64 and typically match to near machine precision.
+
+\begin{table}[h]
+\centering
+\caption{Summary of derivative verification results.}
+\label{tab:summary}
+\resizebox{\linewidth}{!}{\input{tables/gradient_check_summary}}
+\end{table}
+
+\subsection{Second derivative convergence behavior (example)}
+For the mixed second directional derivative of $\det(X)$, the finite-difference error decreases as $\varepsilon$ is
+reduced until cancellation dominates at very small $\varepsilon$. This produces an empirically optimal range
+(e.g.\ around $\varepsilon \approx 10^{-4}$ in our experiments).
+

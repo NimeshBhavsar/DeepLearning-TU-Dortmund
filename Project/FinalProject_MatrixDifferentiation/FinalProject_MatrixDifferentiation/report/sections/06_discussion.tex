@@ -1,0 +1,40 @@
+\section{Discussion}
+
+\subsection{Finite differences: step-size tradeoff}
+Central finite differences have two competing error sources:
+(i) truncation error, which decreases as $\varepsilon$ decreases, and
+(ii) floating-point cancellation/roundoff, which increases when $\varepsilon$ becomes too small.
+This explains the typical U-shaped error curve observed in our $\varepsilon$ sweeps:
+errors decrease for moderate $\varepsilon$, then worsen once cancellation dominates.
+In our experiments, a stable range for the mixed second-derivative test of $\det(X)$
+often occurred around $\varepsilon \approx 10^{-4}$ (float64).
+
+\subsection{Conditioning and numerical stability}
+Determinant and inverse computations are sensitive to near-singular matrices.
+A useful diagnostic is the condition number $\kappa(X)$: as $\kappa(X)$ grows, small perturbations in $X$
+can create large changes in $X^{-1}$ and in $\det(X)$ (and hence their derivatives).
+For this reason we generated test matrices with a diagonal ``bump'' (adding $\alpha I$) to keep $\kappa(X)$ moderate,
+and we report median condition numbers alongside error statistics.
+
+\subsection{Why Task 3 is harder than Tasks 1,2,4}
+The mixed second directional derivative of $\det(X)$ is effectively a second-order quantity.
+Finite-difference approximation of a second derivative amplifies numerical error more than a first-derivative check,
+so it is expected that Task 3 exhibits larger absolute errors than the first-derivative tasks.
+Using mixed directional derivatives avoids constructing a full 4th-order Hessian tensor, while still providing
+a strong correctness check.
+
+\subsection{Autograd as an independent validator}
+PyTorch autograd provides an independent check of the analytic first derivatives (Tasks 1 and 2) and a directional
+check involving the inverse map (Task 4). Agreement to near machine precision in float64 indicates the analytic
+formulas and their implementations are consistent.
+
+\subsection{Relevance to deep learning}
+Matrix derivatives appear throughout modern ML:
+\begin{itemize}
+  \item Quadratic objectives like $\|Ax-b\|^2$ underlie least-squares fitting and arise in linear regression and in
+  local approximations of nonlinear losses.
+  \item Determinant and log-determinant terms occur in Gaussian likelihoods, normalizing flows, and volume-change penalties.
+  \item The inverse (or solving linear systems) appears in whitening, Kalman filtering, and second-order optimization methods.
+\end{itemize}
+Understanding these derivatives clarifies how backpropagation generalizes to linear algebra operations beyond
+simple elementwise functions.

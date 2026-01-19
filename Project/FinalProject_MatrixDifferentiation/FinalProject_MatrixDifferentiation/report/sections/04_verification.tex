@@ -1,0 +1,28 @@
+\section{Verification Methodology}
+
+We verify each analytic derivative using two independent approaches:
+
+\subsection{Finite differences}
+For scalar functions $f:\mathbb{R}^n\to\mathbb{R}$ we approximate the gradient component-wise by central differences
+\[
+\frac{\partial f}{\partial x_i}(x)
+\approx \frac{f(x+\varepsilon e_i)-f(x-\varepsilon e_i)}{2\varepsilon}.
+\]
+For scalar functions of matrices $g:\mathbb{R}^{n\times n}\to\mathbb{R}$ we apply the same idea entrywise
+(using basis matrices $E_{ij}$).
+
+For the mixed second directional derivative of $\det(X)$ we use a mixed central difference:
+\[
+D^2\det(X)[U,V]
+\approx
+\frac{\det(X+hU+kV)-\det(X+hU-kV)-\det(X-hU+kV)+\det(X-hU-kV)}{4hk}.
+\]
+
+Because finite differences exhibit a tradeoff between truncation error (large $\varepsilon$) and roundoff/cancellation
+(small $\varepsilon$), we sweep $\varepsilon$ over several orders of magnitude and choose a stable range.
+
+\subsection{PyTorch autograd}
+As an additional independent check, we compare analytic gradients to PyTorch autograd results computed in float64.
+For the inverse map, we validate the Fr\'echet derivative using directional derivatives:
+we compare the analytic directional derivative predicted by $d(X^{-1})=-X^{-1}(dX)X^{-1}$ against the autograd
+directional derivative $\langle \nabla_X h(X), dX\rangle_F$ for a scalar objective $h(X)$ depending on $X^{-1}$.

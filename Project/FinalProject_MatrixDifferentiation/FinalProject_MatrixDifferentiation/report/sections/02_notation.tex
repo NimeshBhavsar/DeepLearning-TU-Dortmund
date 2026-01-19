@@ -1,0 +1,56 @@
+\section{Notation and Conventions}
+
+\subsection{Shapes and basic notation}
+Vectors are treated as column vectors unless stated otherwise.
+Let
+\[
+A \in \mathbb{R}^{m \times n}, \quad x \in \mathbb{R}^{n}, \quad b \in \mathbb{R}^{m}.
+\]
+Matrices are denoted by uppercase letters. For determinant and inverse identities we use
+\[
+X \in \mathbb{R}^{n \times n}.
+\]
+Whenever $X^{-1}$ or expressions involving $X^{-T}$ appear, we assume $X$ is invertible.
+
+\subsection{Inner products and norms}
+For vectors, $\langle u,v\rangle = u^\top v$ and $\|u\|^2 = u^\top u$.
+For matrices, we use the Frobenius inner product:
+\[
+\langle U,V\rangle_F := \mathrm{tr}(U^\top V), 
+\quad \|U\|_F^2 := \langle U,U\rangle_F.
+\]
+
+\subsection{Matrix gradients via differentials (definition)}
+For a scalar function $f:\mathbb{R}^n \to \mathbb{R}$, the gradient $\nabla_x f \in \mathbb{R}^n$ is defined by
+\[
+df = (\nabla_x f)^\top dx.
+\]
+
+For a scalar function $g:\mathbb{R}^{n\times n} \to \mathbb{R}$, the matrix gradient $\nabla_X g \in \mathbb{R}^{n\times n}$ is defined by
+\[
+dg = \langle \nabla_X g,\, dX\rangle_F
+= \mathrm{tr}\!\big((\nabla_X g)^\top dX\big).
+\]
+This convention fixes all transpose choices uniquely.
+
+\subsection{Entrywise derivatives and basis matrices}
+Let $E_{ij}$ be the matrix with a $1$ in position $(i,j)$ and zeros elsewhere.
+Then an entrywise derivative is related to the matrix gradient by
+\[
+\frac{\partial g(X)}{\partial x_{ij}}
+= \left\langle \nabla_X g(X),\, E_{ij} \right\rangle_F
+= \big(\nabla_X g(X)\big)_{ij}.
+\]
+
+\subsection{Directional derivatives and second derivatives}
+For a direction $U \in \mathbb{R}^{n\times n}$, the first directional derivative is
+\[
+Dg(X)[U] := \left.\frac{d}{dt}\, g(X + tU)\right|_{t=0}.
+\]
+For two directions $U,V$, the mixed second directional derivative is
+\[
+D^2 g(X)[U,V] := \left.\frac{\partial^2}{\partial s\,\partial t}\,
+g(X + sU + tV)\right|_{s=t=0}.
+\]
+In this project we will verify second derivatives of $\det(X)$ primarily using mixed directional derivatives,
+which avoids constructing a full 4th-order Hessian tensor.

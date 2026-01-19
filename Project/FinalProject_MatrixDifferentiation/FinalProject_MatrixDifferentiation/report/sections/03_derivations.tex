@@ -1,0 +1,137 @@
+\section{Derivations}
+
+\subsection{Derivative of $f(x)=\|Ax-b\|^2$}
+
+Let $r(x) := Ax-b \in \mathbb{R}^m$. Then
+\[
+f(x) = \|r(x)\|^2 = r^\top r.
+\]
+Compute the differential:
+\[
+df = d(r^\top r) = (dr)^\top r + r^\top dr = 2r^\top dr.
+\]
+Since $dr = A\,dx$, we get
+\[
+df = 2r^\top A\,dx = \big(2A^\top r\big)^\top dx.
+\]
+By the defining relation $df = (\nabla_x f)^\top dx$, we conclude
+\[
+\boxed{\nabla_x f(x) = 2A^\top(Ax-b).}
+\]
+
+\subsection{Derivative of $\det(X)$}
+
+Let $g(X)=\det(X)$. A standard identity for invertible $X$ is
+\[
+d\det(X) = \det(X)\,\mathrm{tr}(X^{-1}dX).
+\]
+We now match this with the matrix-gradient definition:
+\[
+dg = \mathrm{tr}\!\big((\nabla_X g)^\top dX\big).
+\]
+Using $\mathrm{tr}(X^{-1}dX)=\mathrm{tr}((X^{-T})^\top dX)$, we obtain
+\[
+dg = \det(X)\,\mathrm{tr}\!\big((X^{-T})^\top dX\big).
+\]
+Hence,
+\[
+\boxed{\nabla_X \det(X) = \det(X)\,X^{-T}.}
+\]
+Entrywise this implies
+\[
+\boxed{\frac{\partial \det(X)}{\partial x_{ij}} = \big(\nabla_X \det(X)\big)_{ij}
+      = \det(X)\,(X^{-T})_{ij} = \det(X)\,(X^{-1})_{ji}.}
+\]
+
+\subsection{Second derivatives of $\det(X)$ (directional form)}
+
+Rather than writing a full 4th-order Hessian tensor, we derive a clean expression
+for mixed second \emph{directional} derivatives.
+From the previous section, the first directional derivative in direction $U$ is
+\[
+D\,\det(X)[U] = \left.\frac{d}{dt}\det(X+tU)\right|_{t=0}
+= \det(X)\,\mathrm{tr}(X^{-1}U).
+\]
+Now differentiate again in direction $V$ (product rule):
+\[
+D^2\det(X)[U,V]
+= D\big(\det(X)\big)[V]\,\mathrm{tr}(X^{-1}U)
++ \det(X)\,D\big(\mathrm{tr}(X^{-1}U)\big)[V].
+\]
+We have $D(\det(X))[V]=\det(X)\,\mathrm{tr}(X^{-1}V)$, and using the inverse differential
+(derived below)
+\[
+D(X^{-1})[V] = -X^{-1}VX^{-1}.
+\]
+Therefore,
+\[
+D\big(\mathrm{tr}(X^{-1}U)\big)[V]
+= \mathrm{tr}\!\big(D(X^{-1})[V]\;U\big)
+= -\mathrm{tr}\!\big(X^{-1}V X^{-1}U\big).
+\]
+Putting it together,
+\[
+\boxed{
+D^2\det(X)[U,V]
+= \det(X)\Big(
+\mathrm{tr}(X^{-1}U)\,\mathrm{tr}(X^{-1}V)
+- \mathrm{tr}(X^{-1}U X^{-1}V)
+\Big).
+}
+\]
+This expression is symmetric in $U,V$ because $\mathrm{tr}(X^{-1}U X^{-1}V)$
+is invariant under swapping $U$ and $V$ (cyclicity of trace).
+
+\paragraph{Entrywise second derivatives.}
+Let $U=E_{ij}$ and $V=E_{kl}$. Then
+\[
+\mathrm{tr}(X^{-1}E_{ij})=(X^{-1})_{ji},
+\quad
+\mathrm{tr}(X^{-1}E_{ij}X^{-1}E_{kl})=(X^{-1})_{jk}(X^{-1})_{li}.
+\]
+Hence,
+\[
+\boxed{
+\frac{\partial^2 \det(X)}{\partial x_{ij}\,\partial x_{kl}}
+=
+\det(X)\Big(
+(X^{-1})_{ji}(X^{-1})_{lk}
+-
+(X^{-1})_{jk}(X^{-1})_{li}
+\Big).
+}
+\]
+
+\subsection{Derivative of the inverse map $X \mapsto X^{-1}$}
+
+Start from the identity $X X^{-1} = I$ and differentiate:
+\[
+d(XX^{-1}) = dI = 0.
+\]
+Using the product rule,
+\[
+(dX)X^{-1} + X\,d(X^{-1}) = 0.
+\]
+Multiply on the left by $X^{-1}$:
+\[
+X^{-1}(dX)X^{-1} + d(X^{-1}) = 0,
+\]
+so
+\[
+\boxed{d(X^{-1}) = -X^{-1}(dX)X^{-1}.}
+\]
+This is the Fr\'echet derivative form.
+If $dX = E_{pq}\,dx_{pq}$ (i.e.\ varying only entry $(p,q)$), then
+\[
+\boxed{
+\frac{\partial X^{-1}}{\partial x_{pq}}
+= -X^{-1}E_{pq}X^{-1}.
+}
+\]
+Entrywise for $(a,b)$:
+\[
+\boxed{
+\frac{\partial (X^{-1})_{ab}}{\partial x_{pq}}
+= -(X^{-1})_{ap}\,(X^{-1})_{qb}.
+}
+\]

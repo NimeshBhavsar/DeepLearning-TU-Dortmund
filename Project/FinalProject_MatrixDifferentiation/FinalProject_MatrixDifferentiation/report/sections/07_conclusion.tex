@@ -1,0 +1,14 @@
+\section{Conclusion}
+
+We derived closed-form expressions for:
+(i) $\nabla_x\|Ax-b\|^2$,
+(ii) $\nabla_X\det(X)$ and entrywise derivatives,
+(iii) mixed second directional derivatives of $\det(X)$ (with an entrywise form),
+and (iv) the Fr\'echet derivative of the inverse map $X\mapsto X^{-1}$.
+We implemented these formulas and validated them using central finite differences and PyTorch autograd.
+Across multiple random trials, the analytic results matched numerical checks with small errors, with expected
+limitations for very small step sizes (cancellation) and for operations sensitive to conditioning (determinant/inverse).
+
+Future extensions could include systematic experiments over a range of condition numbers, alternative stabilization
+(e.g.\ using $\log\det(X)$ for positive definite matrices), and more advanced second-derivative validation via
+automatic differentiation of higher order.

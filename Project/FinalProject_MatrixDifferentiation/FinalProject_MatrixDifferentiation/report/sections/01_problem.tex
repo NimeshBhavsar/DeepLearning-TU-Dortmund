@@ -1,0 +1,13 @@
+\section{Problem Statement}
+
+We compute (and later verify numerically) the following derivatives:
+
+\begin{enumerate}
+  \item For $f(x)=\|Ax-b\|^2$, compute $\nabla_x f$.
+  \item For $g(X)=\det(X)$, compute $\frac{\partial \det(X)}{\partial x_{ij}}$ (equivalently, the matrix gradient $\nabla_X \det(X)$).
+  \item Compute second derivatives of $\det(X)$.
+  \item Compute derivatives of the inverse map $X \mapsto X^{-1}$ with respect to matrix entries.
+\end{enumerate}
+
+The goal is not only to derive closed-form expressions, but also to implement them and validate them numerically
+(using finite differences and PyTorch autograd).
